@@ -37,8 +37,8 @@ export function ProductDetail({ product }: { product: Product }) {
 
   const handleAdd = async (buyNow = false) => {
     if (!selectedVariant) { toast('Please select a size first', 'error'); return; }
-    await addToCart(selectedVariant.id, qty, !buyNow);
-    if (buyNow) window.location.href = '/checkout';
+    const ok = await addToCart(selectedVariant.id, qty, !buyNow);
+    if (buyNow && ok) window.location.href = '/checkout';
   };
 
   const submitReview = async (e: React.FormEvent) => {
@@ -129,7 +129,7 @@ export function ProductDetail({ product }: { product: Product }) {
 
             {/* Quantity + CTA */}
             <div className="mt-7 flex flex-wrap items-stretch gap-3">
-              <div className="flex h-13 items-center border border-ink/20">
+              <div className="flex h-[50px] items-center border border-ink/20">
                 <button onClick={() => setQty((q) => Math.max(1, q - 1))} className="flex h-12 w-12 items-center justify-center hover:bg-ink/5" aria-label="Decrease quantity"><Minus className="h-3.5 w-3.5" /></button>
                 <span className="w-10 text-center text-sm font-medium">{qty}</span>
                 <button onClick={() => setQty((q) => Math.min(Math.max(1, stock), q + 1))} className="flex h-12 w-12 items-center justify-center hover:bg-ink/5" aria-label="Increase quantity"><Plus className="h-3.5 w-3.5" /></button>

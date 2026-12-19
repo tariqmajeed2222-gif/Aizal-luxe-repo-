@@ -80,7 +80,7 @@ export function Header() {
                   </div>
                   <Link href="/account" className="flex items-center gap-2.5 px-3 py-2.5 text-xs hover:bg-ink/5"><Package className="h-3.5 w-3.5" /> My Orders</Link>
                   <Link href="/account?tab=profile" className="flex items-center gap-2.5 px-3 py-2.5 text-xs hover:bg-ink/5"><User className="h-3.5 w-3.5" /> Profile & Addresses</Link>
-                  {user.role !== 'CUSTOMER' && <a href="http://localhost:3001" className="flex items-center gap-2.5 px-3 py-2.5 text-xs hover:bg-ink/5"><Sparkles className="h-3.5 w-3.5" /> Admin Dashboard</a>}
+                  {user.role !== 'CUSTOMER' && <a href={process.env.NEXT_PUBLIC_ADMIN_URL || 'http://localhost:3001'} className="flex items-center gap-2.5 px-3 py-2.5 text-xs hover:bg-ink/5"><Sparkles className="h-3.5 w-3.5" /> Admin Dashboard</a>}
                   <button onClick={() => { logout(); setAccountOpen(false); router.push('/'); }} className="flex w-full items-center gap-2.5 px-3 py-2.5 text-left text-xs text-red-700 hover:bg-red-50"><LogOut className="h-3.5 w-3.5" /> Sign Out</button>
                 </div>
               )}

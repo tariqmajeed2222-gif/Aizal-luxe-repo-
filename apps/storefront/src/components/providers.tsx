@@ -6,7 +6,7 @@ import type { Address, Cart, User } from '@/lib/types';
 type Toast = { id: number; message: string; tone?: 'success' | 'error' };
 type StoreCtx = {
   user: User | null; authLoading: boolean; login: (email: string, password: string) => Promise<void>; register: (payload: any) => Promise<void>; logout: () => void; refreshUser: () => Promise<void>;
-  cart: Cart; cartOpen: boolean; setCartOpen: (v: boolean) => void; cartLoading: boolean; addToCart: (variantId: string, quantity?: number, open?: boolean) => Promise<void>; updateCartItem: (id: string, quantity: number) => Promise<void>; removeCartItem: (id: string) => Promise<void>; refreshCart: () => Promise<void>;
+  cart: Cart; cartOpen: boolean; setCartOpen: (v: boolean) => void; cartLoading: boolean; addToCart: (variantId: string, quantity?: number, open?: boolean) => Promise<boolean>; updateCartItem: (id: string, quantity: number) => Promise<void>; removeCartItem: (id: string) => Promise<void>; refreshCart: () => Promise<void>;
   wishlist: string[]; toggleWishlist: (id: string) => void;
   addresses: Address[]; refreshAddresses: () => Promise<void>;
   toasts: Toast[]; toast: (message: string, tone?: 'success' | 'error') => void;
@@ -77,14 +77,15 @@ export function Providers({ children }: { children: ReactNode }) {
     refreshCart();
   }, [refreshCart]);
 
-  const addToCart = useCallback(async (variantId: string, quantity = 1, open = true) => {
+  const addToCart = useCallback(async (variantId: string, quantity = 1, open = true): Promise<boolean> => {
     setCartLoading(true);
     try {
       const updated = await api<Cart>('/cart/items', { method: 'POST', body: JSON.stringify({ variantId, quantity }) });
       setCart(updated);
       if (open) setCartOpen(true);
       toast('Added to your shopping bag');
-    } catch (e: any) { toast(e.message || 'Could not add to bag', 'error'); }
+      return true;
+    } catch (e: any) { toast(e.message || 'Could not add to bag', 'error'); return false; }
     finally { setCartLoading(false); }
   }, [toast]);
 

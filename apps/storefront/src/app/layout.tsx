@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   keywords: ['bridal couture', 'pakistani designer dresses', 'luxury pret', 'formal dresses', 'hand embroidered lehenga', 'Aizal Luxe'],
   openGraph: { type: 'website', siteName: 'Aizal Luxe', title: 'Aizal Luxe — Modern South Asian Atelier', description: 'Hand-embroidered bridal couture, sculpted formals and elevated luxury pret, made by hand in Lahore.', images: ['/images/1509631179647-0177331693ae.jpg'] },
   twitter: { card: 'summary_large_image', title: 'Aizal Luxe', description: 'Bridal couture, formals and luxury pret — made by hand.' },
-  robots: { index: true, follow: true },
+  robots: { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

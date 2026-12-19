@@ -5,7 +5,7 @@ import { Check, Truck, Mail, ArrowRight, Package } from 'lucide-react';
 import { serverApi } from '@/lib/api';
 import { formatPrice, formatDate } from '@/lib/utils';
 
-export const metadata: Metadata = { title: 'Order Confirmed' };
+export const metadata: Metadata = { title: 'Order Confirmed', robots: { index: false, follow: false } };
 export const dynamic = 'force-dynamic';
 
 export default async function OrderConfirmationPage({ params }: { params: Promise<{ orderNumber: string }> }) {

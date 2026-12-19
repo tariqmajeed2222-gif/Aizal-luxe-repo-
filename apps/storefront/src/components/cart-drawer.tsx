@@ -40,7 +40,7 @@ export function CartDrawer() {
             <ul className="space-y-5">
               {cart.items.map((item) => (
                 <li key={item.id} className="flex gap-4">
-                  <Link href={`/product/${item.slug}`} onClick={() => setCartOpen(false)} className="block h-28 w-22 shrink-0 overflow-hidden bg-ink/5">
+                  <Link href={`/product/${item.slug}`} onClick={() => setCartOpen(false)} className="block h-28 w-[88px] shrink-0 overflow-hidden bg-ink/5">
                     {item.image ? <img src={item.image} alt={item.name} className="h-28 w-[88px] object-cover" /> : null}
                   </Link>
                   <div className="flex min-w-0 flex-1 flex-col">

@@ -33,6 +33,7 @@ export default async function ContentPage({ params }: { params: Promise<{ slug: 
       </section>
       <article className="container max-w-3xl py-12 lg:py-16">
         <div className="luxe-prose" dangerouslySetInnerHTML={{ __html: page.content }} />
+        {/* content is CMS-authored (admin-only write access) */}
         <div className="mt-12 border-t border-ink/10 pt-8">
           <p className="eyebrow">Need something else?</p>
           <div className="mt-4 flex flex-wrap gap-3">

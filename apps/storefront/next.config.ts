@@ -4,5 +4,13 @@ const nextConfig: NextConfig = {
   outputFileTracingRoot: __dirname,
   eslint: { ignoreDuringBuilds: true },
   images: { unoptimized: true },
+  async headers() {
+    return [
+      {
+        source: '/(.*)',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      },
+    ];
+  },
 };
 export default nextConfig;

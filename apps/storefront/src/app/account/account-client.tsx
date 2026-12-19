@@ -12,6 +12,8 @@ import { Badge } from '@/components/ui/badge';
 import type { Address, Order, Product } from '@/lib/types';
 import { ProductCard } from '@/components/product-card';
 
+const SHOW_DEMO = process.env.NEXT_PUBLIC_SHOW_DEMO === 'true';
+
 function statusVariant(status: string): any {
   const map: Record<string, any> = { DELIVERED: 'green', PAID: 'green', SHIPPED: 'blue', CONFIRMED: 'blue', PROCESSING: 'amber', PENDING: 'amber', CANCELLED: 'red', REFUNDED: 'gray', RETURNED: 'gray', FAILED: 'red', REQUESTED: 'amber', APPROVED: 'blue', REJECTED: 'red', COMPLETED: 'green', RECEIVED: 'blue' };
   return map[status] || 'gray';
@@ -114,10 +116,12 @@ function AccountInner() {
               </div>
               <Button type="submit" size="lg" className="w-full" disabled={loading}>{loading ? 'Please wait…' : mode === 'login' ? 'Sign In' : 'Create My Account'}</Button>
             </form>
-            <div className="mt-6 border-t border-ink/10 pt-5 text-xs leading-relaxed text-stone">
-              <p className="font-medium text-ink">Demo account</p>
-              <p className="mt-1">Customer: <button onClick={() => setForm({ ...form, email: 'ayesha@example.com', password: 'Customer@123' })} className="text-wine underline underline-offset-2">ayesha@example.com</button> / Customer@123</p>
-            </div>
+            {SHOW_DEMO && (
+              <div className="mt-6 border-t border-ink/10 pt-5 text-xs leading-relaxed text-stone">
+                <p className="font-medium text-ink">Demo account</p>
+                <p className="mt-1">Customer: <button onClick={() => setForm({ ...form, email: 'ayesha@example.com', password: 'Customer@123' })} className="text-wine underline underline-offset-2">ayesha@example.com</button> / Customer@123</p>
+              </div>
+            )}
           </div>
         </div>
       </div>
@@ -150,7 +154,7 @@ function AccountInner() {
               <button key={key} onClick={() => setTab(key)} className={cn('flex w-full items-center gap-3 px-4 py-3 text-left text-sm transition-colors', tab === key ? 'bg-wine text-cream' : 'hover:bg-ink/5')}><Icon className="h-4 w-4" /> {label}</button>
             ))}
           </nav>
-          {user.role !== 'CUSTOMER' && <a href="http://localhost:3001" className="btn-outline mt-4 w-full btn-sm">Open Admin Dashboard</a>}
+          {user.role !== 'CUSTOMER' && <a href={process.env.NEXT_PUBLIC_ADMIN_URL || 'http://localhost:3001'} className="btn-outline mt-4 w-full btn-sm">Open Admin Dashboard</a>}
         </aside>
 
         <div>

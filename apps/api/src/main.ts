@@ -5,6 +5,9 @@ import helmet from 'helmet';
 import { AppModule } from './app.module';
 
 async function bootstrap() {
+  if (process.env.NODE_ENV === 'production' && (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32)) {
+    throw new Error('JWT_SECRET must be set to a random string of at least 32 characters in production');
+  }
   const app = await NestFactory.create(AppModule);
   app.use(helmet({ crossOriginResourcePolicy: false }));
   app.enableCors({

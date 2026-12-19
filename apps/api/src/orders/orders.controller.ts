@@ -26,6 +26,7 @@ export class OrdersController {
   @Post('checkout')
   async checkout(@Req() req: any, @CurrentUser() user: any, @Body() body: any) {
     const { email, shippingAddress, paymentMethod = 'CARD', couponCode, items: directItems, shippingAddressId } = body || {};
+    if (!['CARD', 'COD'].includes(paymentMethod)) throw new BadRequestException('Invalid payment method');
     let cartItems: any[] = [];
     let cartId: string | null = null;
 
@@ -47,7 +48,8 @@ export class OrdersController {
     for (const ci of cartItems) {
       const variant = await this.prisma.productVariant.findUnique({ where: { id: ci.variantId }, include: { product: { include: { images: { orderBy: { sortOrder: 'asc' } }, inventory: true } } } });
       if (!variant || !variant.isActive) throw new BadRequestException('An item in your bag is no longer available');
-      const qty = Number(ci.quantity) || 1;
+      const qty = Math.floor(Number(ci.quantity));
+      if (!Number.isFinite(qty) || qty < 1) throw new BadRequestException('Invalid item quantity');
       const stock = variant.product.inventory?.quantity ?? 0;
       if (qty > stock) throw new BadRequestException(`${variant.product.name} (${variant.size}) only has ${stock} left`);
       const unitPrice = Number(variant.price ?? variant.product.price);
@@ -129,7 +131,7 @@ export class OrdersController {
   async order(@CurrentUser() user: any, @Param('id') id: string) {
     const order = await this.prisma.order.findFirst({ where: { OR: [{ id }, { orderNumber: id }] }, include: orderInclude });
     if (!order) throw new NotFoundException('Order not found');
-    if (order.userId && order.userId !== user.sub && user.role === 'CUSTOMER') throw new NotFoundException('Order not found');
+    if (user.role === 'CUSTOMER' && order.userId !== user.sub) throw new NotFoundException('Order not found');
     return { data: order };
   }
 

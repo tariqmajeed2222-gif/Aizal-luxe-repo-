@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 36 33% 97%; --foreground: 20 13% 10%;
+    --card: 0 0% 100%; --card-foreground: 20 13% 10%;
+    --primary: 343 55% 27%; --primary-foreground: 36 33% 97%;
+    --secondary: 36 27% 92%; --secondary-foreground: 20 13% 10%;
+    --muted: 36 20% 93%; --muted-foreground: 24 6% 45%;
+    --accent: 40 36% 54%; --accent-foreground: 20 13% 10%;
+    --destructive: 0 68% 45%; --destructive-foreground: 0 0% 100%;
+    --border: 30 14% 86%; --input: 30 14% 86%; --ring: 343 55% 27%;
+  }
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+  body { @apply bg-cream text-ink font-sans; }
+  ::selection { @apply bg-wine text-cream; }
+}
+
+@layer components {
+  .eyebrow { @apply text-[11px] font-medium uppercase tracking-luxe text-stone; }
+  .h-display { @apply font-display font-normal leading-[1.02] tracking-[-0.01em]; }
+  .btn { @apply inline-flex items-center justify-center gap-2 whitespace-nowrap text-[11px] font-medium uppercase tracking-wide2 transition-all duration-300 disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wine focus-visible:ring-offset-2; }
+  .btn-primary { @apply btn h-12 px-8 bg-wine text-cream hover:bg-wine-dark; }
+  .btn-dark { @apply btn h-12 px-8 bg-ink text-cream hover:bg-wine; }
+  .btn-outline { @apply btn h-12 px-8 border border-ink/25 text-ink hover:border-ink hover:bg-ink hover:text-cream; }
+  .btn-light { @apply btn h-12 px-8 bg-cream text-ink hover:bg-wine hover:text-cream; }
+  .btn-sm { @apply h-9 px-5 text-[10px]; }
+  .link-underline { @apply relative inline-block after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-current after:transition-transform after:duration-500 hover:after:origin-left hover:after:scale-x-100; }
+  .input-luxe { @apply h-12 w-full border border-ink/15 bg-white/70 px-4 text-sm text-ink placeholder:text-stone/60 transition-colors focus:border-wine focus:outline-none focus:ring-0; }
+  .card-luxe { @apply border border-ink/[0.07] bg-white; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}
+
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1); }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+
+.luxe-prose p { margin-bottom: 1.25rem; font-size: 16px; line-height: 1.85; color: #4b433d; }
+.luxe-prose h2 { margin-top: 2.5rem; margin-bottom: 1rem; font-family: var(--font-display), Georgia, serif; font-size: 32px; line-height: 1.15; color: #1A1614; }
+.luxe-prose h3 { margin-top: 2rem; margin-bottom: .75rem; font-family: var(--font-display), Georgia, serif; font-size: 24px; color: #1A1614; }
+.luxe-prose strong { color: #1A1614; font-weight: 500; }
+.luxe-prose a { color: #6B1F32; text-decoration: underline; text-underline-offset: 4px; }
+.luxe-prose ul { list-style: disc; padding-left: 1.25rem; margin-bottom: 1.25rem; color: #4b433d; }
+.luxe-prose li { margin-bottom: .4rem; }

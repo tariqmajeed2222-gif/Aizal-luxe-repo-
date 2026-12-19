@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 64" width="320" height="64" role="img" aria-label="Aizal Luxe">
+  <g transform="translate(4 8)">
+    <circle cx="24" cy="24" r="22.25" fill="none" stroke="#6B1F32" stroke-opacity="0.32" stroke-width="0.9"/>
+    <circle cx="24" cy="24" r="18.6" fill="none" stroke="#6B1F32" stroke-opacity="0.16" stroke-width="0.6"/>
+    <path d="M24 13.4 33.4 34H29.9L24 19.6 18.1 34H14.6L24 13.4Z" fill="#6B1F32"/>
+    <path d="M15.2 30.4h10.4" stroke="#6B1F32" stroke-width="1.15" stroke-linecap="round" stroke-opacity="0.9"/>
+    <path d="M29.6 24.9v8.3h6.1" stroke="#6B1F32" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="24" cy="10.6" r="0.95" fill="#6B1F32"/>
+  </g>
+  <text x="64" y="34" font-family="Cormorant Garamond, Georgia, serif" font-size="24" letter-spacing="2.4" fill="#1A1614">AIZAL LUXE</text>
+  <text x="65" y="47" font-family="Jost, Helvetica, sans-serif" font-size="7" letter-spacing="3.4" fill="#7A716A">MAISON DE COUTURE</text>
+</svg>

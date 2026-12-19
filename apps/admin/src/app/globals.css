@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 36 20% 97%; --foreground: 20 13% 10%;
+    --card: 0 0% 100%; --card-foreground: 20 13% 10%;
+    --primary: 343 55% 27%; --primary-foreground: 36 33% 97%;
+    --secondary: 36 25% 93%; --secondary-foreground: 20 13% 10%;
+    --muted: 36 18% 94%; --muted-foreground: 24 6% 45%;
+    --accent: 40 36% 54%; --accent-foreground: 20 13% 10%;
+    --destructive: 0 68% 45%; --destructive-foreground: 0 0% 100%;
+    --border: 30 14% 88%; --input: 30 14% 86%; --ring: 343 55% 27%;
+  }
+  * { @apply border-border; }
+  html { -webkit-font-smoothing: antialiased; }
+  body { @apply bg-[#F6F3EE] text-ink font-sans; }
+  ::selection { @apply bg-wine text-cream; }
+}
+
+@layer components {
+  .eyebrow { @apply text-[10px] font-semibold uppercase tracking-[0.18em] text-stone; }
+  .input-admin { @apply h-10 w-full rounded-lg border border-ink/10 bg-white px-3 text-sm text-ink placeholder:text-stone/50 transition-colors focus:border-wine focus:outline-none focus:ring-2 focus:ring-wine/10 disabled:bg-muted disabled:opacity-70; }
+  .label-admin { @apply mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.08em] text-stone; }
+  .card-admin { @apply rounded-xl border border-ink/[0.06] bg-white shadow-[0_1px_2px_rgba(26,22,20,0.04)]; }
+  .table-admin th { @apply whitespace-nowrap px-4 py-3 text-left text-[10px] font-semibold uppercase tracking-[0.1em] text-stone; }
+  .table-admin td { @apply px-4 py-3.5 text-sm align-middle; }
+  .table-admin tbody tr { @apply border-t border-ink/[0.05] transition-colors hover:bg-ink/[0.015]; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}

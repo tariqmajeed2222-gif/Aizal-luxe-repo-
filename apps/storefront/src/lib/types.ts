@@ -1,0 +1,34 @@
+export type ProductImage = { id: string; url: string; alt?: string | null; sortOrder: number };
+export type ProductVariant = { id: string; size: string; sku: string; price?: string | number | null; isActive: boolean };
+export type Product = {
+  id: string; name: string; slug: string; sku: string; description: string; shortDescription: string;
+  fabric?: string | null; careInstructions?: string | null; price: string | number; compareAtPrice?: string | number | null;
+  status: string; isFeatured: boolean; isNewArrival: boolean; isBestSeller: boolean; badge?: string | null;
+  color?: string | null; colorHex?: string | null;
+  images: ProductImage[]; variants: ProductVariant[]; inventory?: { quantity: number; reorderLevel: number } | null;
+  category?: { id: string; name: string; slug: string } | null; collection?: { id: string; name: string; slug: string } | null;
+  reviews?: Review[]; _count?: { reviews: number }; related?: Product[];
+};
+export type Review = { id: string; rating: number; title: string; body: string; createdAt: string; user?: { firstName: string; lastName: string } };
+export type Category = { id: string; name: string; slug: string; description?: string | null; image?: string | null; _count?: { products: number } };
+export type Collection = { id: string; name: string; slug: string; description?: string | null; image?: string | null; isFeatured: boolean; _count?: { products: number } };
+export type Banner = { id: string; eyebrow?: string | null; title: string; subtitle?: string | null; ctaLabel?: string | null; ctaUrl?: string | null; image: string; placement: string };
+export type CartItem = { id: string; productId: string; variantId: string; slug: string; name: string; image?: string | null; size: string; sku: string; quantity: number; unitPrice: number; total: number; stock: number };
+export type Cart = { id?: string; items: CartItem[]; subtotal: number; count: number };
+export type User = { id: string; email: string; firstName: string; lastName: string; phone?: string | null; role: string };
+export type Address = { id?: string; label?: string; fullName: string; phone: string; line1: string; line2?: string | null; city: string; state?: string; postalCode?: string; country?: string; isDefault?: boolean };
+export type OrderItem = { id: string; name: string; sku: string; size: string; image?: string | null; unitPrice: string | number; quantity: number; totalPrice: string | number };
+export type ShipmentEvent = { id: string; status: string; location?: string | null; note?: string | null; createdAt: string };
+export type Order = {
+  id: string; orderNumber: string; status: string; paymentStatus: string; paymentMethod: string;
+  subtotal: string | number; discountTotal: string | number; shippingTotal: string | number; grandTotal: string | number; couponCode?: string | null;
+  shippingAddress: string; customerNote?: string | null; createdAt: string;
+  items: OrderItem[]; payment?: { method: string; status: string; amount: string | number; cardLast4?: string | null; transactionId?: string | null; paidAt?: string | null } | null;
+  shipment?: { carrier: string; trackingNumber: string; status: string; estimatedDelivery?: string | null; deliveredAt?: string | null; events: ShipmentEvent[] } | null;
+  returnRequests?: { id: string; returnNumber: string; status: string; reason: string; createdAt: string }[];
+  statusHistory?: { id: string; status: string; note?: string | null; createdAt: string }[];
+  user?: { email: string; firstName: string; lastName: string; phone?: string | null } | null; guestEmail?: string | null;
+};
+export type PageContent = { id: string; title: string; slug: string; content: string; metaTitle?: string | null; metaDescription?: string | null };
+export type BlogPost = { id: string; title: string; slug: string; excerpt: string; content: string; image?: string | null; author: string; publishedAt: string };
+export type SocialLink = { platform: string; url: string };

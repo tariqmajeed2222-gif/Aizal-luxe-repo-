@@ -1,0 +1,28 @@
+{
+  "name": "aizal-luxe-platform",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n API,STORE,ADMIN -c magenta,cyan,yellow \"npm run dev:api\" \"npm run dev:storefront\" \"npm run dev:admin\"",
+    "dev:api": "npm run start:dev -w @aizal/api",
+    "dev:storefront": "npm run dev -w @aizal/storefront",
+    "dev:admin": "npm run dev -w @aizal/admin",
+    "build": "npm run build -w @aizal/api && npm run build -w @aizal/storefront && npm run build -w @aizal/admin",
+    "db:generate": "npm run generate -w @aizal/database",
+    "db:push": "npm run push -w @aizal/database",
+    "db:seed": "npm run seed -w @aizal/database",
+    "db:start": "node scripts/start-local-db.mjs",
+    "setup": "npm install && npm run db:generate && npm run db:push && npm run db:seed"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "embedded-postgres": "17.12.0-beta.19"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

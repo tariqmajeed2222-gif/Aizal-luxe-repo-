@@ -1,0 +1,38 @@
+# dependencies
+node_modules
+.pnp
+.pnp.*
+
+# builds
+.next
+dist
+build
+out
+*.tsbuildinfo
+
+# env / secrets
+.env
+.env.*
+!.env.example
+
+# logs
+*.log
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+.idea
+*.swp
+
+# tooling
+.turbo
+coverage
+.claude/settings.local.json
+
+# local database
+packages/database/.pgdata
+packages/database/.local-pg
+
+# testing
+playwright-report
+test-results
